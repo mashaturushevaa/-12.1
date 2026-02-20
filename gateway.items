@@ -1,0 +1,5 @@
+// Прив'язуємо до нового каналу симуляції
+Number CoAP_Sensor_Value "Температура з CoAP [%.1f °C]" <temperature> { channel="http:url:coap_sim:temperature" }
+
+String Transformation_Status "Статус трансформації [%s]" <text>
+Switch Send_To_HTTP "Відправити звіт по HTTP" <send>

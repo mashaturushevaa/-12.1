@@ -1,0 +1,16 @@
+// Замість реального CoAP використовуємо HTTP для симуляції
+Thing http:url:coap_sim "CoAP Simulation Device" [
+    baseURL="https://www.random.org/integers/?num=1&min=15&max=30&col=1&base=10&format=plain",
+    refresh=60
+] {
+    Channels:
+        Type number : temperature "Температура (sim CoAP)" [ stateExtension="" ]
+}
+
+Thing http:url:external_system "External HTTP API" [
+    baseURL="https://httpbin.org/post",
+    refresh=30
+] {
+    Channels:
+        Type string : post_data "Відправка даних" [ mode="WRITEONLY", commandMethod="POST" ]
+}

@@ -1,0 +1,21 @@
+rule "CoAP to HTTP Transformation"
+when
+    Item CoAP_Sensor_Value changed or
+    Item Send_To_HTTP received command ON
+then
+    // Формуємо JSON-пакет для передачі
+    val String jsonPayload = '{"device": "Gateway-01", "sensor": "CoAP_Temp", "value": ' + CoAP_Sensor_Value.state.toString + ', "timestamp": "' + now.toString + '"}'
+    
+    // Логування в консоль OpenHAB (для звіту)
+    logInfo("Gateway", "Трансформація CoAP -> JSON: " + jsonPayload)
+    
+    // Відправка даних через HTTP Binding
+    val actions = getActions("http","http:url:external_system")
+    actions.executeHttpPost("application/json", jsonPayload, 5000)
+
+    // Оновлення статусу в UI
+    Transformation_Status.postUpdate("Дані відправлено: " + now.toString("HH:mm:ss"))
+    
+    // Вимикаємо кнопку назад
+    if(Send_To_HTTP.state == ON) Send_To_HTTP.postUpdate(OFF)
+end

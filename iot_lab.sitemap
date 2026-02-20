@@ -1,0 +1,10 @@
+sitemap iot_lab label="IoT Multi-protocol Gateway" {
+    Frame label="Дані з CoAP пристроїв" {
+        Text item=CoAP_Sensor_Value icon="temperature"
+    }
+    
+    Frame label="HTTP Gateway & Monitoring" {
+        Text item=Transformation_Status icon="settings"
+        Switch item=Send_To_HTTP label="Force Sync (CoAP -> HTTP)"
+    }
+}
